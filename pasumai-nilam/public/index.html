@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasumai Nilam – Precision Agriculture System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- PARTICLES BACKGROUND -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- LANDING PAGE -->
+  <div id="landing-page" class="page active">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <span class="brand-leaf">🌿</span>
+        <span class="brand-name">Pasumai Nilam</span>
+        <span class="brand-tagline">பசுமை நிலம்</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <button class="btn-nav" onclick="showPage('login-page')">Login</button>
+        <button class="btn-nav primary" onclick="showPage('signup-page')">Get Started</button>
+      </div>
+      <div class="nav-hamburger" onclick="toggleMobileNav()">☰</div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="title-line1">Smart Farming,</span>
+          <span class="title-line2 gradient-text">Smarter Yields.</span>
+        </h1>
+        <p class="hero-subtitle">AI-powered precision agriculture system with real-time IoT sensors, disease detection, automated irrigation, and intelligent crop advisory — built for Tamil Nadu farmers.</p>
+        <div class="hero-cta">
+          <button class="btn-hero primary" onclick="showPage('signup-page')">
+            <span>🌱 Start Farming Smart</span>
+          </button>
+          <button class="btn-hero secondary" onclick="showDemoLogin()">
+            <span>👁️ View Demo</span>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-target="94">0</span><span>%</span>
+            <span class="stat-label">Disease Detection Accuracy</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="35">0</span><span>%</span>
+            <span class="stat-label">Water Saved</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="28">0</span><span>%</span>
+            <span class="stat-label">Yield Increase</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="5000">0</span><span>+</span>
+            <span class="stat-label">Farmers Empowered</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="farm-globe">
+          <div class="globe-ring ring1"></div>
+          <div class="globe-ring ring2"></div>
+          <div class="globe-ring ring3"></div>
+          <div class="globe-center">
+            <div class="globe-icon">🌾</div>
+            <div class="sensor-dot s1" title="Soil Sensor">🔵</div>
+            <div class="sensor-dot s2" title="Temp Sensor">🟢</div>
+            <div class="sensor-dot s3" title="Moisture">💧</div>
+            <div class="sensor-dot s4" title="Camera">📸</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+      <div class="section-header">
+        <span class="section-label">CAPABILITIES</span>
+        <h2>Everything Your Farm Needs</h2>
+        <p>Complete precision agriculture suite powered by AI and IoT</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-delay="0">
+          <div class="feature-icon">📡</div>
+          <h3>IoT Sensor Network</h3>
+          <p>Real-time soil moisture, temperature, humidity, pH, and NPK monitoring from smart sensors deployed across your farm.</p>
+          <div class="feature-metric">₹5,000/farm setup cost</div>
+        </div>
+        <div class="feature-card" data-delay="100">
+          <div class="feature-icon">🦠</div>
+          <h3>Disease Detection</h3>
+          <p>Upload crop photos for instant AI-powered disease identification with 94% accuracy and personalized remedy suggestions.</p>
+          <div class="feature-metric">94% accuracy rate</div>
+        </div>
+        <div class="feature-card" data-delay="200">
+          <div class="feature-icon">💧</div>
+          <h3>Smart Irrigation</h3>
+          <p>Automated irrigation based on real-time soil moisture data, weather forecasts, and crop water requirements.</p>
+          <div class="feature-metric">35% water savings</div>
+        </div>
+        <div class="feature-card" data-delay="300">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Farm Advisory</h3>
+          <p>Chat with your personal AI agronomist. Get instant advice on diseases, fertilizers, irrigation, and yield optimization.</p>
+          <div class="feature-metric">24/7 availability</div>
+        </div>
+        <div class="feature-card" data-delay="400">
+          <div class="feature-icon">📈</div>
+          <h3>Yield Optimization</h3>
+          <p>Predictive analytics and machine learning models forecast your yield and recommend actions to maximize harvest.</p>
+          <div class="feature-metric">28% yield increase</div>
+        </div>
+        <div class="feature-card" data-delay="500">
+          <div class="feature-icon">🌤️</div>
+          <h3>Weather Intelligence</h3>
+          <p>Hyperlocal weather forecasts integrated with farm planning. Get alerts before storms, heat waves, and rainfall events.</p>
+          <div class="feature-metric">7-day forecasts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="about">
+      <div class="section-header light">
+        <span class="section-label">HOW IT WORKS</span>
+        <h2>Precision Farming in 4 Steps</h2>
+      </div>
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Deploy IoT Sensors</h3>
+            <p>Install affordable soil and climate sensors (₹5,000/farm) across your field for continuous data collection.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Monitor in Real-Time</h3>
+            <p>View live dashboards on any device. Get instant alerts for abnormal conditions requiring attention.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>AI Analysis</h3>
+            <p>Our AI processes sensor data, weather patterns, and crop images to generate actionable recommendations.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Take Action</h3>
+            <p>Execute AI recommendations — automate irrigation, apply treatments, optimize resources for maximum yield.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="brand-leaf">🌿</span>
+          <span>Pasumai Nilam</span>
+        </div>
+        <p>Empowering Tamil Nadu farmers with precision agriculture technology</p>
+        <p class="footer-note">TNWISE 2026 Hackathon – Precision Agriculture & Farm Automation</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page">
+    <div class="auth-container">
+      <div class="auth-visual">
+        <div class="auth-visual-content">
+          <h2>🌾 Welcome Back, Farmer!</h2>
+          <p>Your smart farm dashboard awaits</p>
+          <div class="auth-features">
+            <div>✅ Real-time IoT monitoring</div>
+            <div>✅ AI disease detection</div>
+            <div>✅ Smart irrigation control</div>
+            <div>✅ Yield optimization</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-form-section">
+        <div class="auth-form-wrapper">
+          <button class="back-btn" onclick="showPage('landing-page')">← Back</button>
+          <div class="form-header">
+            <h2>Login to Dashboard</h2>
+            <p>Enter your credentials to access your farm</p>
+          </div>
+          <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>📧 Email Address</label>
+              <input type="email" id="login-email" placeholder="farmer@example.com" required>
+              <span class="field-error" id="login-email-error"></span>
+            </div>
+            <div class="form-group">
+              <label>🔒 Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="login-password" placeholder="Your password" required>
+                <button type="button" class="pwd-toggle" onclick="togglePassword('login-password')">👁</button>
+              </div>
+              <span class="field-error" id="login-pwd-error"></span>
+            </div>
+            <div id="login-error" class="form-error hidden"></div>
+            <button type="submit" class="btn-submit" id="login-btn">
+              <span>Login to Farm Dashboard</span>
+            </button>
+            <div class="demo-login-box">
+              <p>Quick Demo:</p>
+              <button type="button" class="btn-demo" onclick="fillDemoCredentials()">Use Demo Account</button>
+            </div>
+          </form>
+          <div class="auth-switch">
+            Don't have an account? <a href="#" onclick="showPage('signup-page')">Register here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signup-page" class="page">
+    <div class="auth-container">
+      <div class="auth-visual">
+        <div class="auth-visual-content">
+          <h2>🌱 Join Pasumai Nilam</h2>
+          <p>Start your precision farming journey today</p>
+          <div class="auth-features">
+            <div>🎯 Personalized crop advisory</div>
+            <div>📊 Real-time analytics</div>
+            <div>💰 Government scheme alerts</div>
+            <div>🌦️ Local weather forecasts</div>
+          </div>
+          <div class="cost-badge">
+            Setup Cost: <strong>₹5,000/farm</strong><br>
+            Expected ROI: <strong>₹25,000/season</strong>
+          </div>
+        </div>
+      </div>
+      <div class="auth-form-section">
+        <div class="auth-form-wrapper">
+          <button class="back-btn" onclick="showPage('landing-page')">← Back</button>
+          <div class="form-header">
+            <h2>Farmer Registration</h2>
+            <p>Create your precision farming account</p>
+          </div>
+          <form id="signup-form" onsubmit="handleSignup(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>👤 Full Name</label>
+                <input type="text" id="reg-name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label>📱 Phone Number</label>
+                <input type="tel" id="reg-phone" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📧 Email Address</label>
+              <input type="email" id="reg-email" placeholder="farmer@example.com" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>🌾 Farm Name</label>
+                <input type="text" id="reg-farmname" placeholder="Murugan Farm" required>
+              </div>
+              <div class="form-group">
+                <label>📏 Farm Size (acres)</label>
+                <input type="number" id="reg-farmsize" placeholder="5" min="0.5" step="0.5" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📍 Location / Village</label>
+              <input type="text" id="reg-location" placeholder="Thanjavur, Tamil Nadu" required>
+            </div>
+            <div class="form-group">
+              <label>🌱 Crops You Grow</label>
+              <div class="crop-checkboxes">
+                <label class="crop-check"><input type="checkbox" value="Paddy"> 🌾 Paddy</label>
+                <label class="crop-check"><input type="checkbox" value="Tomato"> 🍅 Tomato</label>
+                <label class="crop-check"><input type="checkbox" value="Cotton"> 🌼 Cotton</label>
+                <label class="crop-check"><input type="checkbox" value="Sugarcane"> 🎋 Sugarcane</label>
+                <label class="crop-check"><input type="checkbox" value="Banana"> 🍌 Banana</label>
+                <label class="crop-check"><input type="checkbox" value="Groundnut"> 🥜 Groundnut</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>💧 Irrigation Type</label>
+                <select id="reg-irrigation">
+                  <option value="drip">Drip Irrigation</option>
+                  <option value="sprinkler">Sprinkler</option>
+                  <option value="flood">Flood</option>
+                  <option value="furrow">Furrow</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>🪨 Soil Type</label>
+                <select id="reg-soil">
+                  <option value="loamy">Loamy</option>
+                  <option value="clay">Clay</option>
+                  <option value="sandy">Sandy</option>
+                  <option value="black">Black Cotton</option>
+                  <option value="red">Red Laterite</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>🔒 Password</label>
+                <div class="password-wrapper">
+                  <input type="password" id="reg-password" placeholder="Min 8 characters" required minlength="8">
+                  <button type="button" class="pwd-toggle" onclick="togglePassword('reg-password')">👁</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>🔒 Confirm Password</label>
+                <input type="password" id="reg-confirm" placeholder="Repeat password" required>
+              </div>
+            </div>
+            <div id="signup-error" class="form-error hidden"></div>
+            <button type="submit" class="btn-submit" id="signup-btn">
+              <span>🌱 Create My Farm Account</span>
+            </button>
+          </form>
+          <div class="auth-switch">
+            Already registered? <a href="#" onclick="showPage('login-page')">Login here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard-page" class="page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span>🌿</span>
+        <span>Pasumai Nilam</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">👨‍🌾</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Loading...</div>
+          <div class="user-farm" id="sidebar-farm-name">Farm</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" onclick="showTab('overview')" data-tab="overview">
+          <span class="nav-icon">📊</span><span>Overview</span>
+        </a>
+        <a class="nav-item" onclick="showTab('crops')" data-tab="crops">
+          <span class="nav-icon">🌾</span><span>Crop Monitoring</span>
+        </a>
+        <a class="nav-item" onclick="showTab('irrigation')" data-tab="irrigation">
+          <span class="nav-icon">💧</span><span>Irrigation</span>
+        </a>
+        <a class="nav-item" onclick="showTab('disease')" data-tab="disease">
+          <span class="nav-icon">🔬</span><span>Disease Detection</span>
+        </a>
+        <a class="nav-item" onclick="showTab('yield')" data-tab="yield">
+          <span class="nav-icon">📈</span><span>Yield Optimizer</span>
+        </a>
+        <a class="nav-item" onclick="showTab('weather')" data-tab="weather">
+          <span class="nav-icon">🌤️</span><span>Weather</span>
+        </a>
+        <a class="nav-item" onclick="showTab('ai')" data-tab="ai">
+          <span class="nav-icon">🤖</span><span>AI Advisory</span>
+          <span class="nav-badge">AI</span>
+        </a>
+        <a class="nav-item" onclick="showTab('analytics')" data-tab="analytics">
+          <span class="nav-icon">📉</span><span>Analytics</span>
+        </a>
+        <a class="nav-item" onclick="showTab('settings')" data-tab="settings">
+          <span class="nav-icon">⚙️</span><span>Settings</span>
+        </a>
+      </nav>
+      <button class="sidebar-logout" onclick="logout()">🚪 Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbar-title">Farm Overview</div>
+        <div class="topbar-actions">
+          <div class="iot-indicator">
+            <span class="pulse-dot"></span>
+            <span>Live IoT</span>
+          </div>
+          <div class="notification-btn" onclick="toggleNotifications()">
+            🔔
+            <span class="notif-badge" id="notif-count">0</span>
+          </div>
+          <div class="topbar-time" id="topbar-time"></div>
+        </div>
+      </header>
+
+      <!-- NOTIFICATIONS PANEL -->
+      <div class="notifications-panel" id="notifications-panel">
+        <div class="notif-header">
+          <h3>🔔 Alerts & Notifications</h3>
+          <button onclick="markAllRead()">Mark all read</button>
+        </div>
+        <div id="notifications-list"></div>
+      </div>
+
+      <!-- TAB CONTENT -->
+      <div class="tab-content">
+        <!-- OVERVIEW TAB -->
+        <div class="tab-pane active" id="tab-overview">
+          <div class="page-header">
+            <h2>🌾 Farm Overview</h2>
+            <div class="header-actions">
+              <span class="last-update" id="last-update">Updating...</span>
+              <button class="btn-refresh" onclick="refreshData()">↻ Refresh</button>
+            </div>
+          </div>
+
+          <!-- SENSOR CARDS -->
+          <div class="sensor-grid">
+            <div class="sensor-card moisture">
+              <div class="sensor-icon">💧</div>
+              <div class="sensor-info">
+                <div class="sensor-label">Soil Moisture</div>
+                <div class="sensor-value" id="moisture-val">--%</div>
+                <div class="sensor-bar"><div class="sensor-fill moisture-fill" id="moisture-fill"></div></div>
+                <div class="sensor-status" id="moisture-status">Loading...</div>
+              </div>
+            </div>
+            <div class="sensor-card temperature">
+              <div class="sensor-icon">🌡️</div>
+              <div class="sensor-info">
+                <div class="sensor-label">Temperature</div>
+                <div class="sensor-value" id="temp-val">--°C</div>
+                <div class="sensor-bar"><div class="sensor-fill temp-fill" id="temp-fill"></div></div>
+                <div class="sensor-status" id="temp-status">Loading...</div>
+              </div>
+            </div>
+            <div class="sensor-card humidity">
+              <div class="sensor-icon">🌫️</div>
+              <div class="sensor-info">
+                <div class="sensor-label">Humidity</div>
+                <div class="sensor-value" id="humidity-val">--%</div>
+                <div class="sensor-bar"><div class="sensor-fill humidity-fill" id="humidity-fill"></div></div>
+                <div class="sensor-status" id="humidity-status">Loading...</div>
+              </div>
+            </div>
+            <div class="sensor-card health">
+              <div class="sensor-icon">🌿</div>
+              <div class="sensor-info">
+                <div class="sensor-label">Crop Health</div>
+                <div class="sensor-value" id="health-val">--%</div>
+                <div class="sensor-bar"><div class="sensor-fill health-fill" id="health-fill"></div></div>
+                <div class="sensor-status" id="health-status">Loading...</div>
+              </div>
+            </div>
+            <div class="sensor-card disease-risk">
+              <div class="sensor-icon">🦠</div>
+              <div class="sensor-info">
+                <div class="sensor-label">Disease Risk</div>
+                <div class="sensor-value" id="disease-val">--%</div>
+                <div class="sensor-bar"><div class="sensor-fill disease-fill" id="disease-fill"></div></div>
+                <div class="sensor-status" id="disease-status">Loading...</div>
+              </div>
+            </div>
+            <div class="sensor-card ph">
+              <div class="sensor-icon">⚗️</div>
+              <div class="sensor-info">
+                <div class="sensor-label">Soil pH</div>
+                <div class="sensor-value" id="ph-val">--</div>
+                <div class="sensor-bar"><div class="sensor-fill ph-fill" id="ph-fill"></div></div>
+                <div class="sensor-status" id="ph-status">Loading...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NPK + YIELD -->
+          <div class="overview-row">
+            <div class="card npk-card">
+              <h3>🧪 Soil Nutrients (NPK)</h3>
+              <div class="npk-bars">
+                <div class="npk-item">
+                  <span>Nitrogen (N)</span>
+                  <div class="npk-bar-wrap"><div class="npk-bar n-bar" id="n-bar"></div></div>
+                  <span id="n-val">--</span>
+                </div>
+                <div class="npk-item">
+                  <span>Phosphorus (P)</span>
+                  <div class="npk-bar-wrap"><div class="npk-bar p-bar" id="p-bar"></div></div>
+                  <span id="p-val">--</span>
+                </div>
+                <div class="npk-item">
+                  <span>Potassium (K)</span>
+                  <div class="npk-bar-wrap"><div class="npk-bar k-bar" id="k-bar"></div></div>
+                  <span id="k-val">--</span>
+                </div>
+              </div>
+            </div>
+            <div class="card yield-preview-card">
+              <h3>📈 Yield Prediction</h3>
+              <div class="yield-display">
+                <div class="yield-big" id="yield-big">-- tons/acre</div>
+                <div class="yield-label">Current Season Estimate</div>
+              </div>
+              <canvas id="mini-yield-chart" height="80"></canvas>
+            </div>
+            <div class="card irrigation-status-card">
+              <h3>💧 Irrigation Status</h3>
+              <div class="irr-status-display">
+                <div class="pump-animation" id="pump-anim">
+                  <div class="pump-icon">🚿</div>
+                  <div class="pump-waves" id="pump-waves"></div>
+                </div>
+                <div class="irr-info">
+                  <div class="irr-mode" id="irr-mode-display">Auto Mode</div>
+                  <div class="irr-status" id="irr-status-display">Idle</div>
+                </div>
+              </div>
+              <button class="btn-quick-irr" onclick="showTab('irrigation')">Manage Irrigation →</button>
+            </div>
+          </div>
+
+          <!-- TREND CHART -->
+          <div class="card trend-card">
+            <div class="card-header">
+              <h3>📊 Sensor Trends (Last 24 Hours)</h3>
+              <div class="chart-legend">
+                <span class="legend-dot moisture-dot"></span>Moisture
+                <span class="legend-dot temp-dot"></span>Temperature
+                <span class="legend-dot health-dot"></span>Health
+              </div>
+            </div>
+            <canvas id="trend-chart" height="100"></canvas>
+          </div>
+        </div>
+
+        <!-- CROPS TAB -->
+        <div class="tab-pane" id="tab-crops">
+          <div class="page-header">
+            <h2>🌾 Crop Monitoring</h2>
+          </div>
+          <div class="crops-grid" id="crops-grid"></div>
+        </div>
+
+        <!-- IRRIGATION TAB -->
+        <div class="tab-pane" id="tab-irrigation">
+          <div class="page-header">
+            <h2>💧 Irrigation Control Center</h2>
+          </div>
+          <div class="irrigation-layout">
+            <div class="card irr-control-card">
+              <h3>⚙️ Irrigation Mode</h3>
+              <div class="mode-toggle">
+                <button class="mode-btn active" id="mode-auto" onclick="setIrrMode('auto')">🤖 Auto</button>
+                <button class="mode-btn" id="mode-manual" onclick="setIrrMode('manual')">🖐️ Manual</button>
+              </div>
+              <div class="pump-control">
+                <div class="pump-big-display">
+                  <div class="pump-big-icon" id="pump-big-icon">🚿</div>
+                  <div class="pump-status-text" id="pump-status-text">Irrigation Idle</div>
+                  <div class="water-waves" id="water-waves-display"></div>
+                </div>
+                <div class="pump-buttons">
+                  <button class="btn-pump on" onclick="controlPump('active')">▶ Start Irrigation</button>
+                  <button class="btn-pump off" onclick="controlPump('idle')">⏹ Stop Irrigation</button>
+                </div>
+              </div>
+              <div class="duration-control">
+                <label>⏱ Duration: <span id="duration-val">30</span> minutes</label>
+                <input type="range" min="10" max="120" value="30" step="10" id="duration-slider" oninput="updateDuration(this.value)">
+              </div>
+            </div>
+            <div class="card irr-schedule-card">
+              <h3>📅 Irrigation Schedule</h3>
+              <div id="schedule-list" class="schedule-list"></div>
+              <button class="btn-add-schedule" onclick="addSchedule()">+ Add Schedule</button>
+            </div>
+            <div class="card irr-stats-card">
+              <h3>📊 Irrigation Analytics</h3>
+              <canvas id="irr-chart" height="120"></canvas>
+              <div class="irr-totals">
+                <div class="irr-total-item">
+                  <span>This Week</span>
+                  <strong>3.2 hrs</strong>
+                </div>
+                <div class="irr-total-item">
+                  <span>Water Used</span>
+                  <strong>1,840 L</strong>
+                </div>
+                <div class="irr-total-item">
+                  <span>Water Saved</span>
+                  <strong>620 L (34%)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISEASE DETECTION TAB -->
+        <div class="tab-pane" id="tab-disease">
+          <div class="page-header">
+            <h2>🔬 Disease Detection & Prediction</h2>
+          </div>
+          <div class="disease-layout">
+            <div class="card disease-upload-card">
+              <h3>📸 Upload Crop Image</h3>
+              <div class="upload-area" id="upload-area" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="handleDragLeave(event)">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Drag & drop crop image here</div>
+                <div class="upload-sub">or click to browse</div>
+                <input type="file" id="disease-image" accept="image/*" style="display:none" onchange="handleImageSelect(event)">
+                <button class="btn-browse" onclick="document.getElementById('disease-image').click()">Browse Image</button>
+              </div>
+              <div class="crop-select-row">
+                <label>🌱 Select Crop Type:</label>
+                <select id="disease-crop">
+                  <option value="paddy">🌾 Paddy</option>
+                  <option value="tomato">🍅 Tomato</option>
+                  <option value="cotton">🌼 Cotton</option>
+                  <option value="sugarcane">🎋 Sugarcane</option>
+                </select>
+              </div>
+              <div class="symptoms-input">
+                <label>📝 Describe Symptoms (optional):</label>
+                <textarea id="symptoms-text" placeholder="e.g., Yellow spots on leaves, wilting stems, brown patches..."></textarea>
+              </div>
+              <button class="btn-analyze" onclick="analyzeDisease()">🔬 Analyze Disease</button>
+            </div>
+            <div class="card disease-result-card" id="disease-result-card">
+              <h3>🧬 Analysis Results</h3>
+              <div id="disease-results" class="disease-results">
+                <div class="result-placeholder">
+                  <div class="placeholder-icon">🔬</div>
+                  <p>Upload a crop image to get AI-powered disease detection results</p>
+                </div>
+              </div>
+            </div>
+            <div class="card disease-history-card">
+              <h3>📋 Detection History</h3>
+              <div id="disease-history" class="disease-history-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- YIELD TAB -->
+        <div class="tab-pane" id="tab-yield">
+          <div class="page-header">
+            <h2>📈 Yield Optimization</h2>
+          </div>
+          <div class="yield-layout">
+            <div class="card yield-main-card">
+              <div class="yield-header-row">
+                <div>
+                  <h3>Current Season Forecast</h3>
+                  <div class="yield-numbers">
+                    <div class="yield-current">
+                      <span class="yn-label">Current</span>
+                      <span class="yn-value" id="yield-current-val">-- tons</span>
+                    </div>
+                    <div class="yield-arrow">→</div>
+                    <div class="yield-optimized">
+                      <span class="yn-label">Optimized</span>
+                      <span class="yn-value green" id="yield-opt-val">-- tons</span>
+                    </div>
+                  </div>
+                </div>
+                <button class="btn-optimize" onclick="runOptimizer()">
+                  <span id="opt-btn-text">🚀 Run Optimizer</span>
+                </button>
+              </div>
+              <canvas id="yield-chart" height="120"></canvas>
+            </div>
+            <div class="card yield-recs-card">
+              <h3>💡 Recommendations</h3>
+              <div id="yield-recommendations" class="recs-list">
+                <div class="rec-placeholder">Click "Run Optimizer" to get personalized yield improvement recommendations</div>
+              </div>
+            </div>
+            <div class="card yield-roi-card">
+              <h3>💰 Cost-Benefit Analysis</h3>
+              <div id="yield-roi" class="roi-display">
+                <div class="roi-placeholder">Run optimizer to see ROI analysis</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEATHER TAB -->
+        <div class="tab-pane" id="tab-weather">
+          <div class="page-header">
+            <h2>🌤️ Weather Intelligence</h2>
+            <button class="btn-refresh" onclick="loadWeather()">↻ Refresh</button>
+          </div>
+          <div id="weather-content" class="weather-content">
+            <div class="loading-spinner">Loading weather data...</div>
+          </div>
+        </div>
+
+        <!-- AI ADVISORY TAB -->
+        <div class="tab-pane" id="tab-ai">
+          <div class="page-header">
+            <h2>🤖 AI Farm Advisory</h2>
+            <div class="ai-status"><span class="pulse-dot green"></span> AI Online</div>
+          </div>
+          <div class="ai-layout">
+            <div class="ai-chat-area">
+              <div class="chat-messages" id="chat-messages">
+                <div class="chat-msg ai">
+                  <div class="chat-avatar">🤖</div>
+                  <div class="chat-bubble">
+                    <p>வணக்கம்! Hello, Farmer! I'm your AI Agricultural Advisor powered by Pasumai Nilam.</p>
+                    <p>I can help you with:</p>
+                    <ul>
+                      <li>🦠 Disease identification & treatment</li>
+                      <li>💧 Irrigation recommendations</li>
+                      <li>🧪 Fertilizer & nutrient guidance</li>
+                      <li>📈 Yield optimization strategies</li>
+                      <li>🌤️ Weather-based farming advice</li>
+                    </ul>
+                    <p>Ask me anything about your farm!</p>
+                  </div>
+                </div>
+              </div>
+              <div class="quick-questions">
+                <p>Quick Questions:</p>
+                <button onclick="askQuestion('What should I do for leaf wilt in paddy?')">Leaf wilt in paddy</button>
+                <button onclick="askQuestion('When should I irrigate my tomato crop?')">Irrigation timing</button>
+                <button onclick="askQuestion('How to increase my crop yield?')">Increase yield</button>
+                <button onclick="askQuestion('What fertilizer to use for low nitrogen soil?')">Fertilizer advice</button>
+              </div>
+              <div class="chat-input-area">
+                <button class="voice-btn" onclick="startVoiceInput()" title="Voice input">🎤</button>
+                <input type="text" id="chat-input" placeholder="Ask about your farm... (e.g., 'leaf wilt treatment', 'when to irrigate')" onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="send-btn" onclick="sendMessage()">Send ➤</button>
+              </div>
+            </div>
+            <div class="ai-sidebar-panel">
+              <div class="card ai-info-card">
+                <h3>📊 Farm Status Summary</h3>
+                <div id="ai-farm-status" class="ai-status-list"></div>
+              </div>
+              <div class="card ai-tips-card">
+                <h3>💡 Today's Farming Tips</h3>
+                <div class="tips-list" id="ai-tips-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS TAB -->
+        <div class="tab-pane" id="tab-analytics">
+          <div class="page-header">
+            <h2>📉 Farm Analytics</h2>
+            <button class="btn-export" onclick="exportCSV()">📥 Export CSV</button>
+          </div>
+          <div class="analytics-grid">
+            <div class="card">
+              <h3>Sensor Health Distribution</h3>
+              <canvas id="health-pie-chart" height="200"></canvas>
+            </div>
+            <div class="card">
+              <h3>Weekly Irrigation Usage</h3>
+              <canvas id="weekly-irr-chart" height="200"></canvas>
+            </div>
+            <div class="card analytics-wide">
+              <h3>30-Day Crop Health Trend</h3>
+              <canvas id="health-trend-chart" height="120"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div class="tab-pane" id="tab-settings">
+          <div class="page-header">
+            <h2>⚙️ Settings & Calculator</h2>
+          </div>
+          <div class="settings-grid">
+            <div class="card profile-card">
+              <h3>👨‍🌾 Farm Profile</h3>
+              <div id="profile-details" class="profile-details"></div>
+            </div>
+            <div class="card cost-calc-card">
+              <h3>💰 Cost Calculator</h3>
+              <p class="calc-intro">Estimate your Pasumai Nilam setup costs and ROI</p>
+              <div class="calc-inputs">
+                <div class="calc-row">
+                  <label>Farm Size (acres):</label>
+                  <input type="number" id="calc-size" value="5" min="1" onchange="calculateCost()">
+                </div>
+                <div class="calc-row">
+                  <label>Number of Sensors:</label>
+                  <input type="number" id="calc-sensors" value="4" min="1" onchange="calculateCost()">
+                </div>
+                <div class="calc-row">
+                  <label>Crop Type:</label>
+                  <select id="calc-crop" onchange="calculateCost()">
+                    <option value="paddy">Paddy (₹18,000/ton)</option>
+                    <option value="tomato">Tomato (₹25,000/ton)</option>
+                    <option value="sugarcane">Sugarcane (₹3,500/ton)</option>
+                    <option value="cotton">Cotton (₹65,000/ton)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-results" id="calc-results"></div>
+            </div>
+            <div class="card govt-schemes-card">
+              <h3>🏛️ Government Schemes</h3>
+              <div class="schemes-list">
+                <div class="scheme-item">
+                  <span class="scheme-icon">💰</span>
+                  <div>
+                    <strong>PM-KISAN Scheme</strong>
+                    <p>₹6,000/year direct income support</p>
+                  </div>
+                  <span class="scheme-badge">Active</span>
+                </div>
+                <div class="scheme-item">
+                  <span class="scheme-icon">💧</span>
+                  <div>
+                    <strong>Pradhan Mantri Krishi Sinchayee</strong>
+                    <p>75% subsidy on drip irrigation</p>
+                  </div>
+                  <span class="scheme-badge">Active</span>
+                </div>
+                <div class="scheme-item">
+                  <span class="scheme-icon">🌱</span>
+                  <div>
+                    <strong>TN Precision Farming Project</strong>
+                    <p>Up to ₹15,000/acre for smart farming</p>
+                  </div>
+                  <span class="scheme-badge">Apply Now</span>
+                </div>
+                <div class="scheme-item">
+                  <span class="scheme-icon">🔬</span>
+                  <div>
+                    <strong>Soil Health Card Scheme</strong>
+                    <p>Free soil testing every 2 years</p>
+                  </div>
+                  <span class="scheme-badge">Free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end tab-content -->
+    </main>
+  </div>
+
+  <!-- CONFETTI CONTAINER -->
+  <div id="confetti-container"></div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Alert</h3>
+        <button onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn-modal-ok" onclick="closeModal()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
